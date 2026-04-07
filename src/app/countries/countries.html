@@ -1,0 +1,44 @@
+<div class="countries-container">
+  <h1>🌍 Countries Explorer</h1>
+
+  <!-- Search Box -->
+  <div class="search-box">
+    <input
+      id="searchCountries"
+      type="text"
+      placeholder="Search countries by name or region..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      class="search-input"
+    />
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading countries...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Countries List -->
+  <div *ngIf="!isLoading && !error" class="countries-grid">
+    <div
+      *ngFor="let country of filteredCountries"
+      class="country-card"
+      (click)="goToDetails(country.name.common)"
+    >
+      <img [src]="country.flags.png" [alt]="country.name.common" class="flag" />
+      <h3>{{ country.name.common }}</h3>
+      <p class="region">{{ country.region }}</p>
+      <p class="population">Population: {{ country.population | number }}</p>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="!isLoading && filteredCountries.length === 0 && !error" class="no-results">
+    <p>No countries found matching your search.</p>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="details-container">
+  <!-- Back Button -->
+  <button class="back-btn" (click)="goBack()">← Back to Countries</button>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading country details...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Country Details -->
+  <div *ngIf="!isLoading && country" class="country-details">
+    <!-- Header with Flag -->
+    <div class="details-header">
+      <img [src]="country.flags.png" [alt]="country.name.common" class="large-flag" />
+      <div class="header-info">
+        <h1>{{ country.name.common }}</h1>
+        <p class="official-name">{{ country.name.official }}</p>
+        <p class="region-badge">🌍 {{ country.region }}</p>
+      </div>
+    </div>
+
+    <!-- Details Grid -->
+    <div class="details-grid">
+      <div class="detail-card">
+        <h3>Capital City</h3>
+        <p>{{ capital }}</p>
+      </div>
+
+      <div class="detail-card">
+        <h3>Population</h3>
+        <p>{{ country.population | number }}</p>
+      </div>
+
+      <div class="detail-card">
+        <h3>Region</h3>
+        <p>{{ country.region }}</p>
+      </div>
+
+      <div class="detail-card">
+        <h3>Currencies</h3>
+        <p>{{ getCurrencies() }}</p>
+      </div>
+    </div>
+
+    <!-- Weather Component -->
+    <div class="weather-section">
+      <h2>Weather in {{ capital }}</h2>
+      <app-weather [city]="capital"></app-weather>
+    </div>
+  </div>
+</div>

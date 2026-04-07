@@ -1,0 +1,50 @@
+<div class="weather-container">
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading weather for {{ city }}...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !isLoading" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- No data state -->
+  <div *ngIf="!isLoading && !error && !weather" class="no-weather">
+    <p>No weather data available.</p>
+  </div>
+
+  <!-- Weather Info -->
+  <div *ngIf="!isLoading && weather && weather.main" class="weather-info">
+    <div class="weather-main">
+      <div class="temperature">
+        <span class="temp-value">{{ weather.main.temp | number: '1.0-0' }}°C</span>
+      </div>
+      <div class="weather-details">
+        <div *ngIf="weather.weather && weather.weather[0]">
+          <img [src]="getWeatherIconUrl(weather.weather[0].icon)" 
+               [alt]="weather.weather[0].main" 
+               class="weather-icon" />
+          <p class="condition">{{ weather.weather[0].main }}</p>
+          <p class="description">{{ weather.weather[0].description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="additional-info">
+      <div class="info-box">
+        <span class="label">Feels Like</span>
+        <span class="value">{{ weather.main.feels_like | number: '1.0-0' }}°C</span>
+      </div>
+      <div class="info-box">
+        <span class="label">Humidity</span>
+        <span class="value">{{ weather.main.humidity }}%</span>
+      </div>
+      <div class="info-box">
+        <span class="label">Wind Speed</span>
+        <span class="value">{{ weather.wind.speed | number: '1.1-1' }} m/s</span>
+      </div>
+    </div>
+  </div>
+</div>
